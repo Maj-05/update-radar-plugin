@@ -1,0 +1,17 @@
+{
+  "name": "update-radar-plugin",
+  "version": "0.2.0",
+  "description": "Yunzai plugin update-radar: subscribe GitHub Release / Bilibili UP / RSS feeds in group chat and auto push new updates",
+  "type": "module",
+  "main": "index.js",
+  "author": "Maj-05",
+  "license": "MIT",
+  "keywords": [
+    "yunzai",
+    "plugin",
+    "rss",
+    "subscription",
+    "notify"
+  ],
+  "dependencies": {}
+}

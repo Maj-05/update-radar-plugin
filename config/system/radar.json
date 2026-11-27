@@ -1,0 +1,6 @@
+{
+  "proxy": "",
+  "timeout": 20000,
+  "githubToken": "",
+  "_note": "proxy: optional HTTP proxy e.g. http://127.0.0.1:26561 for servers in mainland China; timeout: per-request ms; githubToken: optional GitHub PAT to raise rate limit"
+}

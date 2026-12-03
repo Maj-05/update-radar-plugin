@@ -20,9 +20,10 @@ export async function pushItemsToGroup (bot, sub, items) {
       await msgApi.sendMsg(msg)
     } else if (bot && bot.pickFriend) {
       await bot.pickFriend(Number(groupId)).sendMsg(msg)
-    }
+    } else throw new Error("消息接口未就绪")
   } catch (e) {
     if (logger && logger.error) logger.error('[radar] 推送失败 group=' + groupId + ': ' + e.message)
+    throw e
   }
 }
 

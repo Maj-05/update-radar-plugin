@@ -49,7 +49,7 @@ try {
     const bot = getBot()
     if (!bot) {
       logger.warn('[radar] Bot 未就绪，跳过推送 group=' + sub.groupId)
-      return
+      throw new Error('Bot 未就绪')
     }
     await pushItemsToGroup(bot, sub, items)
   })

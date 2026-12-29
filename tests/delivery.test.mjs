@@ -30,12 +30,14 @@ test('group delivery, retry and scoped cancellation', async t => {
   const feed = [{ id: 'old', title: 'history' }]
   const { getSource } = await load('lib/sources.mjs')
   getSource('github').fetch = async () => feed.slice()
-  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] })
+  t.mock.method(globalThis, 'setTimeout', () => null)
+  t.mock.method(globalThis, 'setInterval', () => ({}))
   const { apps } = await load('index.js')
   const scheduler = await load('lib/scheduler.mjs')
   t.after(scheduler.stopScheduler)
   const store = await load('lib/store.mjs')
   t.diagnostic(store.storeKind())
+  if (process.env.RADAR_TEST_BACKEND) assert.equal(store.storeKind(), process.env.RADAR_TEST_BACKEND)
   function command (group, msg) {
     const radar = new apps.radar()
     radar.e = { group_id: group, msg }

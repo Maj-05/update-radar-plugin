@@ -1,0 +1,37 @@
+name: Offline tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [20, 22, 24, 26]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Synthetic feeds and host
+        run: |
+          if [ "${{ matrix.node }}" = 20 ]; then
+            export RADAR_TEST_BACKEND=json
+          else
+            export RADAR_TEST_BACKEND=sqlite
+          fi
+          node --test tests/*.test.mjs
+          node tests/e2e.mjs
+          node tests/flow.mjs
+      - name: JSON fallback
+        if: matrix.node == 24
+        env:
+          NODE_OPTIONS: --no-experimental-sqlite
+          RADAR_TEST_BACKEND: json
+        run: |
+          node --test tests/*.test.mjs
+          node tests/e2e.mjs
+          node tests/flow.mjs

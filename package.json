@@ -1,6 +1,6 @@
 {
   "name": "update-radar-plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Yunzai plugin update-radar: subscribe GitHub Release / Bilibili UP / RSS feeds in group chat and auto push new updates",
   "type": "module",
   "main": "index.js",

@@ -76,3 +76,9 @@ tests/e2e.mjs         端到端测试（27 项）
 ```bash
 node tests/e2e.mjs
 ```
+
+### RSS / Atom 文章链接（v0.2.3）
+
+插件以订阅时填写的地址为基址，依次应用常见的 RSS（rss、channel、item、link）或 Atom（feed、entry、link）元素上的有效 `xml:base`，只展示 HTTP(S) 文章地址。不会跟随文章链接。直接调用 `parseRss(xml, feedUrl)` 时可传入基址，缺少基址时相对路径保持原样。重定向后的地址不参与解析。
+
+标题、摘要和链接中的十进制与十六进制 XML 字符引用只解码一次。CDATA 内的引用保留原文。去重仍按旧版 GUID、链接或标题生成，基址变化不会单独触发重发。解析器仅处理常见的无前缀标签和带引号的属性，不支持任意嵌套、DTD 或外部实体。

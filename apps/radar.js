@@ -16,11 +16,13 @@ export async function pushItemsToGroup (bot, sub, items) {
       return [head, it.title, it.desc ? it.desc.slice(0, 120) : '', t, it.url].filter(Boolean).join('\n')
     }).join('\n\n---\n\n')
     const msgApi = bot && bot.pickGroup ? bot.pickGroup(Number(groupId)) : null
+    let result
     if (msgApi && msgApi.sendMsg) {
-      await msgApi.sendMsg(msg)
+      result = await msgApi.sendMsg(msg)
     } else if (bot && bot.pickFriend) {
-      await bot.pickFriend(Number(groupId)).sendMsg(msg)
+      result = await bot.pickFriend(Number(groupId)).sendMsg(msg)
     } else throw new Error("消息接口未就绪")
+    if (result === false) throw new Error('宿主拒绝发送')
   } catch (e) {
     if (logger && logger.error) logger.error('[radar] 推送失败 group=' + groupId + ': ' + e.message)
     throw e
